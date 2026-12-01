@@ -286,6 +286,29 @@ function renderizarCarrito() {
         0
     );
 
+    // --- Sincroniza los mismos valores con <section id="carrito"> ---
+    const contenidoSeccion = document.getElementById("contenido-carrito");
+    const totalSeccion = document.getElementById("total-carrito");
+    const btnFinalizarSeccion = document.getElementById("btn-finalizar");
+
+    if (contenidoSeccion && totalSeccion) {
+        if (carrito.length === 0) {
+            contenidoSeccion.innerHTML = `<p>Aún no has agregado productos.</p>`;
+            totalSeccion.textContent = "Total: $0.00";
+            if (btnFinalizarSeccion) btnFinalizarSeccion.disabled = true;
+        } else {
+            contenidoSeccion.innerHTML = carrito.map(item => `
+                <div class="carrito-resumen-item">
+                    <span>${item.cantidad}x ${item.nombre}</span>
+                    <strong>$${(item.precio * item.cantidad).toFixed(2)}</strong>
+                </div>
+            `).join("");
+            totalSeccion.textContent = `Total: $${subtotal.toFixed(2)}`;
+            if (btnFinalizarSeccion) btnFinalizarSeccion.disabled = false;
+        }
+    }
+    // --------------------------------------------------------------
+
     cartTotal.textContent = `$${subtotal.toFixed(2)}`;
     contadorCarrito.textContent = cantidadTotal;
 
