@@ -1210,3 +1210,74 @@ section {
   font-weight: 700;
   line-height: 1;
 }
+img {
+    max-width: 100%;
+    height: auto;
+}
+/* Estilos normales (Computadora) */
+.contenedor {
+  display: flex;
+  flex-direction: row; /* Elementos lado a lado */
+  gap: 20px;
+}
+
+/* Estilos para celular (pantallas de máximo 768px) */
+@media (max-width: 768px) {
+  .contenedor {
+    flex-direction: column; /* Pone los elementos uno debajo del otro */
+    padding: 10px;
+  }
+}
+* {
+  box-sizing: border-box; /* Evita que el padding agrande las cajas */
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden; /* Evita el scroll horizontal */
+}
+
+/* Si tienes un contenedor principal */
+.contenedor {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px; /* Espacio seguro a los lados en celular */
+}
+/* En celular (pantallas menores a 768px) */
+@media (max-width: 768px) {
+  
+  /* 1. Barra de navegación (Header) */
+  header, nav {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  /* 2. Sección principal (Texto + Imagen) */
+  .hero { /* Cambia '.hero' por el nombre de tu clase principal */
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* 3. Reduce el tamaño del título gigante */
+  h1 {
+    font-size: 2.2rem; /* En PC seguro lo tienes en 4rem o 60px */
+    line-height: 1.2;
+  }
+
+  /* 4. Centra los botones y haz que se adapten */
+  .botones {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* 5. Ajusta la imagen del amigurumi */
+  .hero img {
+    width: 80%;
+    max-width: 300px;
+    margin-top: 20px;
+  }
+}
